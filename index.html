@@ -3,347 +3,320 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>lian.wang (@wl102) — Backend Engineer · Go · AI Agents · Security</title>
-  <meta name="description" content="lian.wang (wl102) — 后端工程师，专注于 Go 分布式存储系统、自主安全渗透 AI Agent 与高可靠后端工程架构。" />
-  <meta property="og:title" content="lian.wang (@wl102)" />
+  <title>lian.wang (@wl102) — 8-Bit Pixel World · Go · AI Agents · Security</title>
+  <meta name="description" content="lian.wang (wl102) — 8-Bit 像素风个人主页，后端工程师，专注于 Go 分布式存储系统与自主安全渗透 AI Agent。" />
+  <meta property="og:title" content="lian.wang (@wl102) — 8-Bit Pixel Portfolio" />
   <meta property="og:description" content="Backend Engineer · Go · AI Agents · Cybersecurity" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://wl102.github.io/" />
-  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('wl102-theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = saved || (prefersDark ? 'dark' : 'light');
+        var saved = localStorage.getItem('wl102-pixel-theme');
+        var theme = saved || 'dark';
         document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
     })();
   </script>
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <!-- Architectural Background Grid -->
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
+  <!-- Full-Viewport Living 8-Bit Pixel Boy & Little Cat Canvas -->
+  <canvas id="pixel-scene" aria-label="8-bit pixel art animated background featuring a little boy and a little cat"></canvas>
 
-  <!-- Sticky Glass Navbar -->
+  <!-- Floating HUD Controls (always reachable even in pure stage mode) -->
+  <div class="stage-hud" aria-label="Scene interactions">
+    <button type="button" class="pixel-btn pixel-btn-warm" id="pet-cat-btn" title="和小猫互动">
+      <span aria-hidden="true">♥</span>
+      <span data-i18n="hud.pet">摸摸小猫</span>
+    </button>
+    <button type="button" class="pixel-btn" id="stage-toggle-btn" title="隐藏/显示界面以欣赏背景动画">
+      <span id="stage-toggle-label" data-i18n="hud.stage">纯享动画</span>
+    </button>
+  </div>
+
+  <!-- Top 8-Bit Sticky Navigation Bar -->
   <header class="navbar" id="top">
     <div class="nav-inner">
       <a href="#top" class="brand" aria-label="wl102 home">
-        <span class="brand-mark" aria-hidden="true">W</span>
-        <span class="brand-text">wl102</span>
-        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-pixel-icon" aria-hidden="true"></span>
+        <span class="brand-name">WL102</span>
+        <span class="brand-lv">LV.99</span>
       </a>
 
       <nav class="nav-links" aria-label="Main Navigation">
-        <a href="#focus" data-i18n="nav.focus">专注领域</a>
-        <a href="#projects" data-i18n="nav.projects">精选项目</a>
-        <a href="#stack" data-i18n="nav.stack">技术栈</a>
-        <a href="#repos" data-i18n="nav.repos">开源索引</a>
+        <a href="#focus" data-i18n="nav.focus">01 技能树</a>
+        <a href="#projects" data-i18n="nav.projects">02 任务志</a>
+        <a href="#stack" data-i18n="nav.stack">03 装备栏</a>
+        <a href="#repos" data-i18n="nav.repos">04 开源录</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="icon-btn lang-toggle" id="lang-toggle" aria-label="Switch language" title="切换中/英">
+        <button type="button" class="pixel-btn pixel-btn-sm" id="lang-toggle" aria-label="Switch language">
           <span id="lang-label">EN</span>
         </button>
-        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="切换深浅色主题">
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
+        <button type="button" class="pixel-btn pixel-btn-sm" id="theme-toggle" aria-label="Toggle Day or Night sky" title="切换昼夜像素场景">
+          <span id="theme-label">☀ DAY</span>
         </button>
-        <a href="https://github.com/wl102" target="_blank" rel="noopener noreferrer" class="nav-github">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/>
-          </svg>
-          <span>GitHub</span>
+        <a href="https://github.com/wl102" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-sm pixel-btn-accent">
+          <span>GITHUB ↗</span>
         </a>
       </div>
     </div>
   </header>
 
   <main class="page">
-    <!-- Editorial Hero -->
-    <section class="hero reveal">
-      <div class="hero-copy">
-        <div class="status-pill">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span data-i18n="hero.badge">后端工程师 · Go · AI Agents · 安全工程</span>
+    <!-- Hero Stage (Upper Cards + Open Lower Stage for Boy & Cat!) -->
+    <section class="hero-stage">
+      <div class="hero-grid">
+        <!-- Main RPG Dialogue Intro Box -->
+        <div class="rpg-panel hero-dialogue">
+          <div class="rpg-corner tl"></div>
+          <div class="rpg-corner tr"></div>
+          <div class="rpg-corner bl"></div>
+          <div class="rpg-corner br"></div>
+
+          <div class="hero-kicker">
+            <span class="blink-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">PLAYER // 后端工程师 · GO · AI AGENTS · 安全</span>
+          </div>
+
+          <h1 class="hero-title">lian.wang</h1>
+          <p class="hero-subtitle" data-i18n="hero.headline">构建自主安全 Agent 与高可靠分布式系统。</p>
+          <p class="hero-desc" data-i18n="hero.desc">
+            专注于 Go 分布式存储引擎、自主网络安全渗透 Agent 框架与高性能后端架构。点击下方草地或「摸摸小猫」，可以和像素小男孩与小猫互动。
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://github.com/wl102" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-accent">
+              <span data-i18n="hero.ctaGithub">▶ 访问 GITHUB</span>
+            </a>
+            <a href="#projects" class="pixel-btn">
+              <span data-i18n="hero.ctaProjects">浏览项目 ↓</span>
+            </a>
+          </div>
         </div>
 
-        <h1 class="hero-title">
-          <span class="hero-name-main">lian.wang</span>
-          <span class="hero-headline-sub" data-i18n="hero.headline">构建自主安全 Agent 与高可靠分布式系统。</span>
-        </h1>
+        <!-- Compact RPG Character Status Sheet -->
+        <aside class="rpg-panel status-sheet" aria-label="Player stats">
+          <div class="status-head">
+            <img id="avatar" src="https://avatars.githubusercontent.com/u/170310237?v=4" alt="lian.wang (wl102)" class="pixel-avatar" width="52" height="52" />
+            <div class="status-id">
+              <div class="status-name" id="profile-name">lian.wang</div>
+              <div class="status-sub">@wl102 · <span id="profile-location">China</span></div>
+            </div>
+            <span class="status-tag">UTC+8</span>
+          </div>
 
-        <p class="hero-desc" data-i18n="hero.desc">
-          专注于 Go 分布式存储引擎、自主网络安全渗透 Agent 框架以及高性能后端系统。崇尚清晰的系统抽象、可观测性与极简工程美学。
-        </p>
+          <div class="stat-bars">
+            <div class="stat-bar-row">
+              <span class="stat-bar-label">GO / SYS</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill fill-cyan" style="width:92%"></div></div>
+            </div>
+            <div class="stat-bar-row">
+              <span class="stat-bar-label">AI AGENT</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill fill-amber" style="width:90%"></div></div>
+            </div>
+            <div class="stat-bar-row">
+              <span class="stat-bar-label">SECURITY</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill fill-emerald" style="width:86%"></div></div>
+            </div>
+          </div>
 
-        <div class="hero-cta">
-          <a href="https://github.com/wl102" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/>
-            </svg>
-            <span data-i18n="hero.ctaGithub">访问 GitHub 主页</span>
-          </a>
-          <a href="#projects" class="btn btn-secondary">
-            <span data-i18n="hero.ctaProjects">浏览精选项目</span>
-            <span class="arrow-down" aria-hidden="true">↓</span>
-          </a>
-        </div>
+          <div class="status-counters">
+            <div class="counter-box">
+              <span class="counter-val" id="hero-repos">15</span>
+              <span class="counter-lbl" data-i18n="metrics.repos">公开仓库</span>
+            </div>
+            <div class="counter-box">
+              <span class="counter-val" id="hero-stars">4</span>
+              <span class="counter-lbl" data-i18n="metrics.stars">获得星标</span>
+            </div>
+            <div class="counter-box">
+              <span class="counter-val" id="hero-followers">2</span>
+              <span class="counter-lbl" data-i18n="metrics.followers">冒险伙伴</span>
+            </div>
+          </div>
+        </aside>
       </div>
 
-      <!-- Right Spec Card -->
-      <aside class="profile-card spotlight-card" aria-label="Developer profile summary">
-        <div class="profile-card-head">
-          <img id="avatar" src="https://avatars.githubusercontent.com/u/170310237?v=4" alt="lian.wang (wl102)" class="profile-avatar" width="56" height="56" loading="eager" />
-          <div class="profile-identity">
-            <div class="profile-display-name" id="profile-name">lian.wang</div>
-            <div class="profile-handle">@wl102 · <span id="profile-location">China</span></div>
-          </div>
-          <span class="live-chip">UTC+8</span>
-        </div>
-
-        <div class="spec-terminal" role="region" aria-label="System specification">
-          <div class="spec-row">
-            <span class="spec-key">whoami</span>
-            <span class="spec-val">backend · golang · agents</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-key">flagship</span>
-            <span class="spec-val"><a href="https://github.com/wl102/Ion" target="_blank" rel="noopener noreferrer">Ion</a> / <a href="https://github.com/wl102/bitcask" target="_blank" rel="noopener noreferrer">bitcask</a></span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-key">languages</span>
-            <span class="spec-val">Go · Python · C</span>
-          </div>
-        </div>
-
-        <!-- Mini Architecture Topology -->
-        <div class="topology-box" aria-hidden="true">
-          <svg viewBox="0 0 320 76" width="100%" height="76" class="topology-svg">
-            <path d="M 68 38 C 102 38, 102 20, 134 20" class="topo-edge topo-edge-cyan"/>
-            <path d="M 68 38 C 102 38, 102 56, 134 56" class="topo-edge topo-edge-indigo"/>
-            <path d="M 212 20 C 232 20, 232 38, 250 38" class="topo-edge topo-edge-cyan topo-dash"/>
-            <path d="M 212 56 C 232 56, 232 38, 250 38" class="topo-edge topo-edge-indigo topo-dash"/>
-
-            <rect x="6" y="23" width="62" height="30" rx="7" class="topo-node topo-node-accent"/>
-            <text x="37" y="42" text-anchor="middle" class="topo-text topo-text-accent">CORE</text>
-
-            <rect x="134" y="6" width="78" height="28" rx="7" class="topo-node"/>
-            <text x="173" y="24" text-anchor="middle" class="topo-text">PENTEST DAG</text>
-
-            <rect x="134" y="42" width="78" height="28" rx="7" class="topo-node"/>
-            <text x="173" y="60" text-anchor="middle" class="topo-text">RAFT · KV</text>
-
-            <rect x="250" y="23" width="64" height="30" rx="7" class="topo-node topo-node-accent"/>
-            <text x="282" y="42" text-anchor="middle" class="topo-text topo-text-accent">SYS IO</text>
-          </svg>
-        </div>
-
-        <div class="profile-metrics">
-          <div class="metric-cell">
-            <span class="metric-value" id="hero-repos">15</span>
-            <span class="metric-label" data-i18n="metrics.repos">公开仓库</span>
-          </div>
-          <div class="metric-cell">
-            <span class="metric-value" id="hero-stars">4</span>
-            <span class="metric-label" data-i18n="metrics.stars">获得星标</span>
-          </div>
-          <div class="metric-cell">
-            <span class="metric-value" id="hero-followers">2</span>
-            <span class="metric-label" data-i18n="metrics.followers">关注者</span>
-          </div>
-        </div>
-      </aside>
+      <!-- Open Transparent Window so Boy & Cat Campfire Scene Shines! -->
+      <div class="scene-window" aria-hidden="true">
+        <span class="scene-hint" data-i18n="hero.hint">▲ 点击草地召唤小猫 · 右下角可切换纯享动画 ▲</span>
+      </div>
     </section>
 
-    <!-- 01 / Focus Bento Grid -->
-    <section id="focus" class="section reveal">
-      <div class="section-header">
-        <span class="section-index">01</span>
-        <div>
-          <h2 class="section-title" data-i18n="focus.title">专注领域</h2>
-          <p class="section-subtitle" data-i18n="focus.subtitle">把底层系统工程思维与现代 AI Agent 编排结合在一起。</p>
-        </div>
+    <!-- 01 / Skill Tree -->
+    <section id="focus" class="section">
+      <div class="section-head">
+        <span class="section-badge">01 // SKILL TREE</span>
+        <h2 class="section-title" data-i18n="focus.title">核心技能树</h2>
       </div>
 
-      <div class="bento-grid">
-        <article class="bento-card spotlight-card">
-          <div class="bento-top">
-            <span class="bento-tag tag-sky">AI AGENTS</span>
-            <span class="bento-num">01</span>
+      <div class="grid-3">
+        <article class="rpg-panel skill-card">
+          <div class="card-top">
+            <span class="pixel-tag tag-cyan">AI AGENTS</span>
+            <span class="card-lv">LV.99</span>
           </div>
-          <h3 class="bento-title" data-i18n="focus.c1Title">自主安全渗透 Agent</h3>
-          <p class="bento-desc" data-i18n="focus.c1Desc">
-            将渗透测试工作流建模为一等公民：动态攻击 DAG、多子代理协同编排、渐进式 Skill 披露与端到端执行可观测性。
+          <h3 class="card-title" data-i18n="focus.c1Title">自主安全渗透 Agent</h3>
+          <p class="card-desc" data-i18n="focus.c1Desc">
+            将渗透测试流程抽象为动态攻击 DAG、子代理编排、三层渐进式 Skill 披露与全链路执行可观测性。
           </p>
-          <div class="bento-footer">
+          <div class="pixel-bar"><div class="pixel-bar-fill fill-cyan" style="width:94%"></div></div>
+          <div class="tag-row">
             <code>Python</code><code>Attack DAG</code><code>Multi-Agent</code>
           </div>
         </article>
 
-        <article class="bento-card spotlight-card">
-          <div class="bento-top">
-            <span class="bento-tag tag-indigo">STORAGE</span>
-            <span class="bento-num">02</span>
+        <article class="rpg-panel skill-card">
+          <div class="card-top">
+            <span class="pixel-tag tag-indigo">STORAGE</span>
+            <span class="card-lv">LV.95</span>
           </div>
-          <h3 class="bento-title" data-i18n="focus.c2Title">分布式 KV 存储引擎</h3>
-          <p class="bento-desc" data-i18n="focus.c2Desc">
-            基于追加写 Bitcask 日志、CRC32 崩溃校验与自动 Compaction，结合 HashiCorp Raft 实现多节点共识、快照同步与线性一致读。
+          <h3 class="card-title" data-i18n="focus.c2Title">分布式 KV 存储引擎</h3>
+          <p class="card-desc" data-i18n="focus.c2Desc">
+            底层实现带 CRC32 校验与自动 Compaction 的 Bitcask 追加写日志，上层基于 HashiCorp Raft 实现共识与线性一致读。
           </p>
-          <div class="bento-footer">
+          <div class="pixel-bar"><div class="pixel-bar-fill fill-indigo" style="width:90%"></div></div>
+          <div class="tag-row">
             <code>Go</code><code>Raft</code><code>Bitcask</code>
           </div>
         </article>
 
-        <article class="bento-card spotlight-card">
-          <div class="bento-top">
-            <span class="bento-tag tag-emerald">SYSTEMS</span>
-            <span class="bento-num">03</span>
+        <article class="rpg-panel skill-card">
+          <div class="card-top">
+            <span class="pixel-tag tag-emerald">SYSTEMS</span>
+            <span class="card-lv">LV.92</span>
           </div>
-          <h3 class="bento-title" data-i18n="focus.c3Title">高性能后端与底层机制</h3>
-          <p class="bento-desc" data-i18n="focus.c3Desc">
-            热衷并发编程、内存与 I/O 性能调优以及 Linux 系统底层探索，追求低耦合、可测试且长期可维护的工程实现。
+          <h3 class="card-title" data-i18n="focus.c3Title">高性能后端与底层</h3>
+          <p class="card-desc" data-i18n="focus.c3Desc">
+            聚焦高并发服务、I/O 与内存性能调优以及 Linux 系统底层探索，坚持简洁清晰、可长期演进的工程实现。
           </p>
-          <div class="bento-footer">
+          <div class="pixel-bar"><div class="pixel-bar-fill fill-emerald" style="width:88%"></div></div>
+          <div class="tag-row">
             <code>Go</code><code>Linux</code><code>Concurrency</code>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 02 / Featured Projects -->
-    <section id="projects" class="section reveal">
-      <div class="section-header">
-        <span class="section-index">02</span>
-        <div>
-          <h2 class="section-title" data-i18n="projects.title">精选项目</h2>
-          <p class="section-subtitle" data-i18n="projects.subtitle">代表性的开源项目与核心工程实践，实时同步 GitHub 状态。</p>
-        </div>
+    <!-- 02 / Quest Log (Selected Projects) -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <span class="section-badge">02 // QUEST LOG</span>
+        <h2 class="section-title" data-i18n="projects.title">精选项目任务志</h2>
       </div>
 
-      <div class="featured-grid" id="featured-grid">
-        <!-- Populated & hydrated by main.js with static fallback -->
+      <div class="grid-2" id="featured-grid">
+        <!-- Populated by main.js -->
       </div>
     </section>
 
-    <!-- 03 / Technical Stack -->
-    <section id="stack" class="section reveal">
-      <div class="section-header">
-        <span class="section-index">03</span>
-        <div>
-          <h2 class="section-title" data-i18n="stack.title">技术栈与工具</h2>
-          <p class="section-subtitle" data-i18n="stack.subtitle">日常主力语言、分布式组件与 Agent 工程工具链。</p>
-        </div>
+    <!-- 03 / Inventory (Toolkit) -->
+    <section id="stack" class="section">
+      <div class="section-head">
+        <span class="section-badge">03 // INVENTORY</span>
+        <h2 class="section-title" data-i18n="stack.title">技术装备栏</h2>
       </div>
 
-      <div class="stack-grid">
-        <div class="stack-card">
+      <div class="grid-2">
+        <div class="rpg-panel stack-box">
           <h3 class="stack-cat" data-i18n="stack.languages">编程语言</h3>
-          <div class="pill-list">
-            <span class="tech-pill"><span class="dot" style="background:#00ADD8"></span>Go</span>
-            <span class="tech-pill"><span class="dot" style="background:#3572A5"></span>Python</span>
-            <span class="tech-pill"><span class="dot" style="background:#64748B"></span>C</span>
-            <span class="tech-pill"><span class="dot" style="background:#89E051"></span>Shell</span>
-            <span class="tech-pill"><span class="dot" style="background:#F1E05A"></span>JavaScript</span>
+          <div class="pill-wrap">
+            <span class="pixel-pill"><span class="sq-dot" style="background:#00ADD8"></span>Go</span>
+            <span class="pixel-pill"><span class="sq-dot" style="background:#3572A5"></span>Python</span>
+            <span class="pixel-pill"><span class="sq-dot" style="background:#94A3B8"></span>C</span>
+            <span class="pixel-pill"><span class="sq-dot" style="background:#89E051"></span>Shell</span>
+            <span class="pixel-pill"><span class="sq-dot" style="background:#F1E05A"></span>JavaScript</span>
           </div>
         </div>
 
-        <div class="stack-card">
+        <div class="rpg-panel stack-box">
           <h3 class="stack-cat" data-i18n="stack.systems">系统与存储</h3>
-          <div class="pill-list">
-            <span class="tech-pill">Bitcask Storage</span>
-            <span class="tech-pill">HashiCorp Raft</span>
-            <span class="tech-pill">Distributed KV</span>
-            <span class="tech-pill">Linearizable Reads</span>
-            <span class="tech-pill">Linux Internals</span>
+          <div class="pill-wrap">
+            <span class="pixel-pill">Bitcask</span>
+            <span class="pixel-pill">HashiCorp Raft</span>
+            <span class="pixel-pill">Distributed KV</span>
+            <span class="pixel-pill">CRC32 Recovery</span>
+            <span class="pixel-pill">Linux Internals</span>
           </div>
         </div>
 
-        <div class="stack-card">
+        <div class="rpg-panel stack-box">
           <h3 class="stack-cat" data-i18n="stack.agents">AI 与安全</h3>
-          <div class="pill-list">
-            <span class="tech-pill">Autonomous Agents</span>
-            <span class="tech-pill">Attack DAG</span>
-            <span class="tech-pill">Sub-Agent Orchestration</span>
-            <span class="tech-pill">Progressive Skills</span>
-            <span class="tech-pill">Pentest Automation</span>
+          <div class="pill-wrap">
+            <span class="pixel-pill">Autonomous Agents</span>
+            <span class="pixel-pill">Attack DAG</span>
+            <span class="pixel-pill">Sub-Agents</span>
+            <span class="pixel-pill">Progressive Skills</span>
+            <span class="pixel-pill">Pentest</span>
           </div>
         </div>
 
-        <div class="stack-card">
-          <h3 class="stack-cat" data-i18n="stack.infra">工程基础设施</h3>
-          <div class="pill-list">
-            <span class="tech-pill">Git</span>
-            <span class="tech-pill">Docker</span>
-            <span class="tech-pill">Observability</span>
-            <span class="tech-pill">Profiling</span>
-            <span class="tech-pill">GitHub Pages</span>
+        <div class="rpg-panel stack-box">
+          <h3 class="stack-cat" data-i18n="stack.infra">工具与基础设施</h3>
+          <div class="pill-wrap">
+            <span class="pixel-pill">Git</span>
+            <span class="pixel-pill">Docker</span>
+            <span class="pixel-pill">Observability</span>
+            <span class="pixel-pill">Profiling</span>
+            <span class="pixel-pill">GitHub Pages</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 04 / Open Source Index & Telemetry -->
-    <section id="repos" class="section reveal">
-      <div class="section-header section-header-split">
-        <div class="section-header-left">
-          <span class="section-index">04</span>
-          <div>
-            <h2 class="section-title" data-i18n="repos.title">开源索引与统计</h2>
-            <p class="section-subtitle" data-i18n="repos.subtitle">来自 GitHub 公开仓库的语言分布与最新活跃记录。</p>
-          </div>
+    <!-- 04 / Open Source Index -->
+    <section id="repos" class="section">
+      <div class="section-head section-head-split">
+        <div class="section-head-left">
+          <span class="section-badge">04 // REPO LOG</span>
+          <h2 class="section-title" data-i18n="repos.title">开源索引与统计</h2>
         </div>
 
-        <div class="filter-tabs" role="tablist" aria-label="Repository filter">
-          <button type="button" class="filter-tab active" data-filter="original" role="tab" aria-selected="true" data-i18n="repos.filterOriginal">原创项目</button>
-          <button type="button" class="filter-tab" data-filter="all" role="tab" aria-selected="false" data-i18n="repos.filterAll">全部仓库</button>
+        <div class="filter-group" role="tablist" aria-label="Repository filter">
+          <button type="button" class="pixel-btn pixel-btn-sm active" data-filter="original" role="tab" aria-selected="true" data-i18n="repos.filterOriginal">原创项目</button>
+          <button type="button" class="pixel-btn pixel-btn-sm" data-filter="all" role="tab" aria-selected="false" data-i18n="repos.filterAll">全部仓库</button>
         </div>
       </div>
 
-      <!-- Language Distribution Bar -->
-      <div class="telemetry-bar-card">
+      <div class="rpg-panel telemetry-panel">
         <div class="telemetry-top">
-          <span class="telemetry-label" data-i18n="repos.langMix">主要语言分布</span>
+          <span class="telemetry-label" data-i18n="repos.langMix">语言经验条</span>
           <span class="telemetry-sync" id="sync-status" data-i18n="repos.syncing">正在同步 GitHub…</span>
         </div>
-        <div class="lang-bar" id="lang-bar" aria-label="Language distribution"></div>
+        <div class="lang-bar" id="lang-bar"></div>
         <div class="lang-legend" id="lang-legend"></div>
       </div>
 
-      <!-- Repositories List -->
-      <div class="repo-list" id="repo-list">
+      <div class="rpg-panel repo-list" id="repo-list">
         <!-- Populated by main.js -->
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="footer-inner">
+    <div class="footer-inner rpg-panel">
       <div class="footer-left">
-        <span class="footer-brand">lian.wang</span>
-        <span class="footer-sep">·</span>
-        <span>© <span id="year">2026</span> wl102</span>
+        <span class="footer-brand">WL102</span>
+        <span>· © <span id="year">2026</span> lian.wang</span>
       </div>
       <div class="footer-right">
-        <a href="https://github.com/wl102" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://github.com/wl102/wl102" target="_blank" rel="noopener noreferrer">Profile README ↗</a>
-        <a href="#top" data-i18n="footer.top">返回顶部 ↑</a>
+        <a href="https://github.com/wl102" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+        <a href="https://github.com/wl102/wl102" target="_blank" rel="noopener noreferrer">README ↗</a>
+        <a href="#top" data-i18n="footer.top">TOP ↑</a>
       </div>
     </div>
   </footer>
 
+  <script src="assets/js/pixel-scene.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

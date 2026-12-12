@@ -1,6 +1,6 @@
 /**
- * wl102.github.io — Interactive Portfolio Controller
- * Bilingual (ZH/EN), Dark/Light Theme, Live GitHub Telemetry with Graceful Fallback
+ * wl102.github.io — 8-Bit Pixel Portfolio Controller
+ * Bilingual (ZH/EN), Day/Night Pixel World Toggle, Cat Interaction, Live GitHub Sync
  */
 
 (function () {
@@ -12,18 +12,17 @@
   const LANG_COLORS = {
     Go: '#00ADD8',
     Python: '#3572A5',
-    C: '#64748B',
-    CSS: '#563D7C',
-    PHP: '#4F5D95',
-    JavaScript: '#F1E05A',
-    TypeScript: '#3178C6',
-    HTML: '#E34C26',
-    Shell: '#89E051',
+    C: '#94A3B8',
+    CSS: '#A855F7',
+    PHP: '#818CF8',
+    JavaScript: '#FACC15',
+    TypeScript: '#38BDF8',
+    HTML: '#FB923C',
+    Shell: '#4ADE80',
     Rust: '#DEA584',
-    default: '#8B949E'
+    default: '#94A3B8'
   };
 
-  // Curated snapshot fallback so the site renders completely even under API rate limits
   const FALLBACK_USER = {
     login: 'wl102',
     name: 'lian.wang',
@@ -64,7 +63,7 @@
     {
       name: 'wl102.github.io',
       html_url: 'https://github.com/wl102/wl102.github.io',
-      description: 'Minimalist modern personal homepage & live GitHub portfolio.',
+      description: 'Interactive 8-bit pixel boy & cat personal homepage.',
       language: 'CSS',
       stargazers_count: 0,
       fork: false,
@@ -82,7 +81,7 @@
     {
       name: 'wl102',
       html_url: 'https://github.com/wl102/wl102',
-      description: 'GitHub profile README with bespoke dark/light SVG architecture.',
+      description: 'GitHub profile README with 8-bit pixel boy & cat SVGs.',
       language: null,
       stargazers_count: 0,
       fork: false,
@@ -93,14 +92,15 @@
   const FEATURED_SPECS = [
     {
       repo: 'Ion',
-      badge: { zh: '旗舰项目', en: 'FLAGSHIP' },
+      badge: { zh: '主线任务', en: 'MAIN QUEST' },
+      badgeClass: 'tag-amber',
       tagline: {
         zh: '自主网络安全渗透测试 Agent 框架',
         en: 'Autonomous Cybersecurity Penetration Agent'
       },
       desc: {
-        zh: '突破单一 ReAct 循环，将渗透测试工作流抽象为动态攻击 DAG、子代理编排、三层渐进式 Skill 披露与端到端可观测性。',
-        en: 'Models real pentest workflows as first-class primitives: dynamic attack DAG, sub-agent orchestration, progressive skill disclosure, and end-to-end observability.'
+        zh: '突破单一 ReAct 循环，将渗透测试抽象为动态攻击 DAG、子代理编排、渐进式 Skill 披露与全链路可观测性。',
+        en: 'Models real pentest workflows as dynamic attack DAGs, sub-agent orchestration, progressive skill disclosure, and end-to-end observability.'
       },
       tags: ['Attack DAG', 'Sub-Agents', 'Skills'],
       language: 'Python',
@@ -109,46 +109,49 @@
     {
       repo: 'bitcask',
       displayName: 'bitcask · Corn',
-      badge: { zh: '分布式存储', en: 'DISTRIBUTED KV' },
+      badge: { zh: '存储引擎', en: 'STORAGE ENGINE' },
+      badgeClass: 'tag-cyan',
       tagline: {
         zh: 'Go 编写的分布式 KV 存储引擎',
         en: 'Distributed KV Storage Engine in Go'
       },
       desc: {
-        zh: '底层实现带 CRC32 校验与自动 Compaction 的 Bitcask 追加写引擎，上层集成 HashiCorp Raft 实现 Leader 选举、快照与线性一致读。',
-        en: 'Append-only Bitcask engine with CRC32 crash recovery and auto-compaction, replicated across nodes via HashiCorp Raft with snapshots and linearizable reads.'
+        zh: '底层带 CRC32 校验与自动 Compaction 的 Bitcask 追加写存储，上层基于 HashiCorp Raft 实现选举、快照与线性一致读。',
+        en: 'Append-only Bitcask engine with CRC32 recovery and auto-compaction, replicated across nodes via HashiCorp Raft with snapshots and linearizable reads.'
       },
-      tags: ['Bitcask', 'HashiCorp Raft', 'Linearizable Read'],
+      tags: ['Bitcask', 'Raft', 'KV Store'],
       language: 'Go',
       url: 'https://github.com/wl102/bitcask'
     },
     {
       repo: 'learn-claude-code',
-      badge: { zh: 'Agent 架构', en: 'AGENT HARNESS' },
+      badge: { zh: '支线探索', en: 'AGENT HARNESS' },
+      badgeClass: 'tag-indigo',
       tagline: {
-        zh: 'Coding Agent 执行框架与工具编排实践',
-        en: 'Coding Agent Harness & Tool Loop Exploration'
+        zh: 'Coding Agent 执行框架与工具循环实践',
+        en: 'Coding Agent Harness & Tool Loop'
       },
       desc: {
-        zh: '围绕 OpenAI 兼容接口拆解与实践现代编码 Agent 的上下文管理、工具调用循环与安全执行边界。',
+        zh: '围绕 OpenAI 兼容 API 拆解现代编码 Agent 的上下文循环、工具调用编排与执行边界设计。',
         en: 'Hands-on architectural study of coding agent execution loops, tool orchestration, and OpenAI-compatible harness design.'
       },
-      tags: ['Agent Loop', 'Tool Use', 'OpenAI API'],
+      tags: ['Agent Loop', 'Tool Use', 'LLM'],
       language: 'Python',
       url: 'https://github.com/wl102/learn-claude-code'
     },
     {
       repo: '1brc-go',
-      badge: { zh: '性能优化', en: 'PERFORMANCE' },
+      badge: { zh: '极限调优', en: 'BENCHMARK' },
+      badgeClass: 'tag-emerald',
       tagline: {
         zh: '十亿行数据挑战 Go 高性能实现探索',
         en: 'One Billion Row Challenge in Go'
       },
       desc: {
-        zh: '聚焦高吞吐文件读取、并发分片处理与零拷贝解析思路，探索 Go 在计算与 I/O 密集场景下的性能边界。',
-        en: 'Exploring high-throughput file processing, concurrency, and low-allocation parsing in Go under heavy I/O and CPU pressure.'
+        zh: '围绕高吞吐文件读取、并发分片处理与低分配解析思路，探索 Go 在系统计算密集场景的性能上限。',
+        en: 'Exploring high-throughput file reading, concurrency sharding, and low-allocation parsing in Go.'
       },
-      tags: ['Concurrency', 'I/O Tuning', 'Systems'],
+      tags: ['Concurrency', 'I/O', 'Go'],
       language: 'Go',
       url: 'https://github.com/wl102/1brc-go'
     }
@@ -156,92 +159,93 @@
 
   const I18N = {
     zh: {
-      'nav.focus': '专注领域',
-      'nav.projects': '精选项目',
-      'nav.stack': '技术栈',
-      'nav.repos': '开源索引',
-      'hero.badge': '后端工程师 · Go · AI Agents · 安全工程',
+      'hud.pet': '摸摸小猫',
+      'hud.stage': '纯享动画',
+      'hud.stageBack': '显示界面',
+      'nav.focus': '01 技能树',
+      'nav.projects': '02 任务志',
+      'nav.stack': '03 装备栏',
+      'nav.repos': '04 开源录',
+      'hero.badge': 'PLAYER // 后端工程师 · GO · AI AGENTS · 安全',
       'hero.headline': '构建自主安全 Agent 与高可靠分布式系统。',
-      'hero.desc': '专注于 Go 分布式存储引擎、自主网络安全渗透 Agent 框架以及高性能后端系统。崇尚清晰的系统抽象、可观测性与极简工程美学。',
-      'hero.ctaGithub': '访问 GitHub 主页',
-      'hero.ctaProjects': '浏览精选项目',
+      'hero.desc': '专注于 Go 分布式存储引擎、自主网络安全渗透 Agent 框架与高性能后端架构。点击下方草地或「摸摸小猫」，可以和像素小男孩与小猫互动。',
+      'hero.ctaGithub': '▶ 访问 GITHUB',
+      'hero.ctaProjects': '浏览项目 ↓',
+      'hero.hint': '▲ 点击草地召唤小猫 · 右下角可切换纯享动画 ▲',
       'metrics.repos': '公开仓库',
       'metrics.stars': '获得星标',
-      'metrics.followers': '关注者',
-      'focus.title': '专注领域',
-      'focus.subtitle': '把底层系统工程思维与现代 AI Agent 编排结合在一起。',
+      'metrics.followers': '冒险伙伴',
+      'focus.title': '核心技能树',
       'focus.c1Title': '自主安全渗透 Agent',
-      'focus.c1Desc': '将渗透测试工作流建模为一等公民：动态攻击 DAG、多子代理协同编排、渐进式 Skill 披露与端到端执行可观测性。',
+      'focus.c1Desc': '将渗透测试流程抽象为动态攻击 DAG、子代理编排、三层渐进式 Skill 披露与全链路执行可观测性。',
       'focus.c2Title': '分布式 KV 存储引擎',
-      'focus.c2Desc': '基于追加写 Bitcask 日志、CRC32 崩溃校验与自动 Compaction，结合 HashiCorp Raft 实现多节点共识、快照同步与线性一致读。',
-      'focus.c3Title': '高性能后端与底层机制',
-      'focus.c3Desc': '热衷并发编程、内存与 I/O 性能调优以及 Linux 系统底层探索，追求低耦合、可测试且长期可维护的工程实现。',
-      'projects.title': '精选项目',
-      'projects.subtitle': '代表性的开源项目与核心工程实践，实时同步 GitHub 状态。',
-      'stack.title': '技术栈与工具',
-      'stack.subtitle': '日常主力语言、分布式组件与 Agent 工程工具链。',
+      'focus.c2Desc': '底层实现带 CRC32 校验与自动 Compaction 的 Bitcask 追加写日志，上层基于 HashiCorp Raft 实现共识与线性一致读。',
+      'focus.c3Title': '高性能后端与底层',
+      'focus.c3Desc': '聚焦高并发服务、I/O 与内存性能调优以及 Linux 系统底层探索，坚持简洁清晰、可长期演进的工程实现。',
+      'projects.title': '精选项目任务志',
+      'stack.title': '技术装备栏',
       'stack.languages': '编程语言',
       'stack.systems': '系统与存储',
       'stack.agents': 'AI 与安全',
-      'stack.infra': '工程基础设施',
+      'stack.infra': '工具与基础设施',
       'repos.title': '开源索引与统计',
-      'repos.subtitle': '来自 GitHub 公开仓库的语言分布与最新活跃记录。',
       'repos.filterOriginal': '原创项目',
       'repos.filterAll': '全部仓库',
-      'repos.langMix': '主要语言分布',
+      'repos.langMix': '语言经验条',
       'repos.syncing': '正在同步 GitHub…',
-      'repos.synced': '已与 GitHub 实时同步',
-      'repos.cached': '已展示本地快照数据',
+      'repos.synced': 'LIVE · 已同步 GitHub',
+      'repos.cached': 'SNAPSHOT · 本地快照',
       'repos.noDesc': '暂无简介',
-      'repos.fork': 'Fork',
-      'footer.top': '返回顶部 ↑'
+      'repos.fork': 'FORK',
+      'footer.top': 'TOP ↑'
     },
     en: {
-      'nav.focus': 'Focus',
-      'nav.projects': 'Projects',
-      'nav.stack': 'Stack',
-      'nav.repos': 'Index',
-      'hero.badge': 'Backend Engineer · Go · AI Agents · Security',
-      'hero.headline': 'Building autonomous security agents & distributed storage systems.',
-      'hero.desc': 'Focused on Go distributed KV engines, autonomous penetration testing agent frameworks, and resilient backend systems — guided by clean abstractions, observability, and minimalist craft.',
-      'hero.ctaGithub': 'Visit GitHub Profile',
-      'hero.ctaProjects': 'Explore Projects',
-      'metrics.repos': 'Public Repos',
-      'metrics.stars': 'Total Stars',
-      'metrics.followers': 'Followers',
-      'focus.title': 'Core Focus',
-      'focus.subtitle': 'Combining systems-level engineering rigor with modern AI agent orchestration.',
+      'hud.pet': 'PET CAT',
+      'hud.stage': 'VIEW SCENE',
+      'hud.stageBack': 'SHOW UI',
+      'nav.focus': '01 SKILLS',
+      'nav.projects': '02 QUESTS',
+      'nav.stack': '03 GEAR',
+      'nav.repos': '04 LOG',
+      'hero.badge': 'PLAYER // BACKEND · GO · AI AGENTS · SECURITY',
+      'hero.headline': 'Building autonomous security agents & distributed storage.',
+      'hero.desc': 'Focused on Go distributed KV engines, autonomous penetration testing agents, and resilient backend systems. Click the pixel meadow or "PET CAT" to play with the boy and cat.',
+      'hero.ctaGithub': '▶ GITHUB PROFILE',
+      'hero.ctaProjects': 'QUEST LOG ↓',
+      'hero.hint': '▲ CLICK MEADOW TO CALL THE CAT · TOGGLE PURE SCENE AT BOTTOM RIGHT ▲',
+      'metrics.repos': 'REPOS',
+      'metrics.stars': 'STARS',
+      'metrics.followers': 'PARTY',
+      'focus.title': 'Core Skill Tree',
       'focus.c1Title': 'Autonomous Security Agents',
-      'focus.c1Desc': 'Modeling penetration testing as first-class primitives: dynamic attack DAGs, multi-agent orchestration, progressive skill disclosure, and end-to-end observability.',
+      'focus.c1Desc': 'Modeling penetration testing as dynamic attack DAGs, multi-agent orchestration, progressive skill disclosure, and full observability.',
       'focus.c2Title': 'Distributed KV Storage',
-      'focus.c2Desc': 'Append-only Bitcask storage with CRC32 crash recovery and auto-compaction, backed by HashiCorp Raft consensus, snapshots, and linearizable reads.',
+      'focus.c2Desc': 'Append-only Bitcask logs with CRC32 crash recovery and auto-compaction, backed by HashiCorp Raft consensus and linearizable reads.',
       'focus.c3Title': 'Backend & Systems Craft',
-      'focus.c3Desc': 'Passionate about concurrency, I/O & memory performance tuning, Linux internals, and clean, maintainable software architecture.',
-      'projects.title': 'Selected Projects',
-      'projects.subtitle': 'Flagship open-source projects hydrated live from GitHub.',
-      'stack.title': 'Technical Stack',
-      'stack.subtitle': 'Core languages, distributed storage primitives, and agent tooling.',
-      'stack.languages': 'Languages',
-      'stack.systems': 'Systems & Storage',
-      'stack.agents': 'AI & Security',
-      'stack.infra': 'Engineering & Infra',
+      'focus.c3Desc': 'Passionate about high-concurrency services, I/O & memory performance tuning, Linux internals, and clean software architecture.',
+      'projects.title': 'Selected Quests & Projects',
+      'stack.title': 'Equipped Toolkit',
+      'stack.languages': 'LANGUAGES',
+      'stack.systems': 'SYSTEMS & STORAGE',
+      'stack.agents': 'AI & SECURITY',
+      'stack.infra': 'TOOLS & INFRA',
       'repos.title': 'Open Source Index',
-      'repos.subtitle': 'Language distribution and recent public repositories from GitHub.',
-      'repos.filterOriginal': 'Original',
-      'repos.filterAll': 'All Repos',
-      'repos.langMix': 'Language Distribution',
-      'repos.syncing': 'Syncing with GitHub…',
-      'repos.synced': 'Live synced with GitHub',
-      'repos.cached': 'Showing cached snapshot',
+      'repos.filterOriginal': 'ORIGINAL',
+      'repos.filterAll': 'ALL REPOS',
+      'repos.langMix': 'LANGUAGE EXP BAR',
+      'repos.syncing': 'Syncing GitHub…',
+      'repos.synced': 'LIVE · SYNCED GITHUB',
+      'repos.cached': 'SNAPSHOT · CACHED',
       'repos.noDesc': 'No description provided',
-      'repos.fork': 'Fork',
-      'footer.top': 'Back to top ↑'
+      'repos.fork': 'FORK',
+      'footer.top': 'TOP ↑'
     }
   };
 
   let state = {
     lang: getInitialLang(),
     filter: 'original',
+    stageOnly: false,
     user: FALLBACK_USER,
     repos: FALLBACK_REPOS,
     synced: false
@@ -276,9 +280,13 @@
     if (!iso) return '';
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return '';
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    return `${y}-${m}`;
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  function updateThemeButtonLabel() {
+    const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const el = document.getElementById('theme-label');
+    if (el) el.textContent = theme === 'dark' ? '☀ DAY' : '☾ NIGHT';
   }
 
   function applyI18n() {
@@ -290,6 +298,11 @@
       const key = el.getAttribute('data-i18n');
       if (key) el.textContent = t(key);
     });
+
+    const stageLabel = document.getElementById('stage-toggle-label');
+    if (stageLabel) {
+      stageLabel.textContent = state.stageOnly ? t('hud.stageBack') : t('hud.stage');
+    }
 
     const syncEl = document.getElementById('sync-status');
     if (syncEl) {
@@ -333,34 +346,32 @@
       const title = spec.displayName || spec.repo;
 
       return `
-        <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="featured-card spotlight-card">
-          <div class="featured-head">
-            <div class="featured-title-wrap">
-              <div class="featured-title-row">
-                <h3 class="featured-name">${escapeHtml(title)}</h3>
-                <span class="featured-badge">${escapeHtml(spec.badge[state.lang])}</span>
+        <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="rpg-panel project-card">
+          <div class="project-head">
+            <div>
+              <div class="project-name-row">
+                <h3 class="project-name">${escapeHtml(title)}</h3>
+                <span class="pixel-tag ${spec.badgeClass}">${escapeHtml(spec.badge[state.lang])}</span>
               </div>
-              <div class="featured-tagline">${escapeHtml(spec.tagline[state.lang])}</div>
+              <div class="project-tagline">${escapeHtml(spec.tagline[state.lang])}</div>
             </div>
-            <span class="featured-arrow" aria-hidden="true">↗</span>
+            <span class="project-arrow" aria-hidden="true">↗</span>
           </div>
 
-          <p class="featured-desc">${escapeHtml(spec.desc[state.lang])}</p>
+          <p class="card-desc">${escapeHtml(spec.desc[state.lang])}</p>
 
-          <div class="featured-meta">
-            <div class="featured-tags">
-              ${spec.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}
+          <div class="project-meta">
+            <div class="tag-row">
+              ${spec.tags.map((tag) => `<code>${escapeHtml(tag)}</code>`).join('')}
             </div>
-            <div class="featured-stats">
-              ${lang ? `<span class="lang-chip"><span class="dot" style="background:${getLangColor(lang)}"></span>${escapeHtml(lang)}</span>` : ''}
+            <div class="project-stats">
+              ${lang ? `<span class="lang-chip"><span class="sq-dot" style="background:${getLangColor(lang)}"></span>${escapeHtml(lang)}</span>` : ''}
               <span class="star-chip">★ ${stars}</span>
             </div>
           </div>
         </a>
       `;
     }).join('');
-
-    bindSpotlights(container);
   }
 
   function renderLanguageDistribution() {
@@ -370,9 +381,7 @@
 
     const counts = {};
     state.repos.forEach((r) => {
-      if (r.language) {
-        counts[r.language] = (counts[r.language] || 0) + 1;
-      }
+      if (r.language) counts[r.language] = (counts[r.language] || 0) + 1;
     });
 
     const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
@@ -390,7 +399,7 @@
         const pct = Math.round((count / total) * 100);
         return `
           <span class="lang-legend-item">
-            <span class="dot" style="background:${getLangColor(lang)}"></span>
+            <span class="sq-dot" style="background:${getLangColor(lang)}"></span>
             <span>${escapeHtml(lang)}</span>
             <span style="color:var(--text-muted)">${pct}%</span>
           </span>
@@ -421,7 +430,7 @@
               <p class="repo-desc">${escapeHtml(desc)}</p>
             </div>
             <div class="repo-meta">
-              ${repo.language ? `<span class="lang-chip"><span class="dot" style="background:${getLangColor(repo.language)}"></span>${escapeHtml(repo.language)}</span>` : ''}
+              ${repo.language ? `<span class="lang-chip"><span class="sq-dot" style="background:${getLangColor(repo.language)}"></span>${escapeHtml(repo.language)}</span>` : ''}
               <span class="star-chip">★ ${repo.stargazers_count || 0}</span>
               ${date ? `<span>${escapeHtml(date)}</span>` : ''}
             </div>
@@ -431,29 +440,20 @@
       .join('');
   }
 
-  function bindSpotlights(root) {
-    (root || document).querySelectorAll('.spotlight-card').forEach((card) => {
-      if (card.dataset.spotlightBound) return;
-      card.dataset.spotlightBound = '1';
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      });
-    });
-  }
-
   function setupInteractions() {
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+    updateThemeButtonLabel();
+
     const themeBtn = document.getElementById('theme-toggle');
     if (themeBtn) {
       themeBtn.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
         const next = current === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
-        try { localStorage.setItem('wl102-theme', next); } catch (_) {}
+        try { localStorage.setItem('wl102-pixel-theme', next); } catch (_) {}
+        updateThemeButtonLabel();
       });
     }
 
@@ -466,12 +466,31 @@
       });
     }
 
-    document.querySelectorAll('.filter-tab').forEach((tab) => {
+    const petBtn = document.getElementById('pet-cat-btn');
+    if (petBtn) {
+      petBtn.addEventListener('click', () => {
+        if (window.wl102PixelScene) window.wl102PixelScene.petCat();
+      });
+    }
+
+    const stageBtn = document.getElementById('stage-toggle-btn');
+    if (stageBtn) {
+      stageBtn.addEventListener('click', () => {
+        state.stageOnly = !state.stageOnly;
+        document.body.classList.toggle('stage-only', state.stageOnly);
+        const stageLabel = document.getElementById('stage-toggle-label');
+        if (stageLabel) {
+          stageLabel.textContent = state.stageOnly ? t('hud.stageBack') : t('hud.stage');
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-filter]').forEach((tab) => {
       tab.addEventListener('click', () => {
         const nextFilter = tab.getAttribute('data-filter');
         if (!nextFilter || nextFilter === state.filter) return;
         state.filter = nextFilter;
-        document.querySelectorAll('.filter-tab').forEach((btn) => {
+        document.querySelectorAll('[data-filter]').forEach((btn) => {
           const active = btn === tab;
           btn.classList.toggle('active', active);
           btn.setAttribute('aria-selected', String(active));
@@ -479,27 +498,6 @@
         renderRepoList();
       });
     });
-
-    bindSpotlights(document);
-
-    // Scroll reveal observer
-    const revealEls = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-      );
-      revealEls.forEach((el) => observer.observe(el));
-    } else {
-      revealEls.forEach((el) => el.classList.add('is-visible'));
-    }
   }
 
   async function hydrateFromGitHub() {
@@ -509,9 +507,7 @@
         fetch(`${API_BASE}/users/${GITHUB_USER}/repos?per_page=100&sort=updated`)
       ]);
 
-      if (userRes.ok) {
-        state.user = await userRes.json();
-      }
+      if (userRes.ok) state.user = await userRes.json();
       if (reposRes.ok) {
         const list = await reposRes.json();
         if (Array.isArray(list) && list.length > 0) {
@@ -534,7 +530,6 @@
     }
   }
 
-  // Boot immediately with fallback data for instant first paint, then hydrate live
   setupInteractions();
   renderProfile();
   renderLanguageDistribution();
